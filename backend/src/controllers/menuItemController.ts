@@ -7,12 +7,22 @@ export class MenuItemController {
 
   getMenuItems = (_req: Request, res: Response) =>
     respond(res, () => this.service.getMenuItems());
+
   getMenuItem = (req: Request, res: Response) =>
     respond(res, () => this.service.getMenuItem(getIdParam(req)));
-  createMenuItem = (req: Request, res: Response) =>
-    respond(res, () => this.service.createMenuItem(req.body), 201);
-  updateMenuItem = (req: Request, res: Response) =>
-    respond(res, () => this.service.updateMenuItem(getIdParam(req), req.body));
-  deleteMenuItem = (req: Request, res: Response) =>
-    respond(res, () => this.service.deleteMenuItem(getIdParam(req)));
+
+  createMenuItem = (req: Request, res: Response) => {
+    const actorUserId = (req as any).user?.id as number;
+    return respond(res, () => this.service.createMenuItem(req.body, actorUserId), 201);
+  };
+
+  updateMenuItem = (req: Request, res: Response) => {
+    const actorUserId = (req as any).user?.id as number;
+    return respond(res, () => this.service.updateMenuItem(getIdParam(req), req.body, actorUserId));
+  };
+
+  deleteMenuItem = (req: Request, res: Response) => {
+    const actorUserId = (req as any).user?.id as number;
+    return respond(res, () => this.service.deleteMenuItem(getIdParam(req), actorUserId));
+  };
 }

@@ -43,9 +43,10 @@ app.use('/api/v1/menu-items', menuItemRouter);
 app.use('/api/v1/reviews', reviewRouter);
 app.use('/api/v1/likes', likeRouter);
 app.use('/api/v1/flags', flagRouter);
+app.use('/api/audit-logs', auditRouter);
+app.use('/api/v1/audit-logs', auditRouter);
 app.use('/api/v1/audit', auditRouter);
 app.use('/api/v1/auth', authRouter);
-app.use('/api/v1/stalls', stallRouter);
 
 app.use(errorHandler);
 
