@@ -5,12 +5,13 @@ export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     navigate('/stalls');
   };
 
   const canCreateStall = user && (user.role === 'admin' || user.role === 'owner');
+  const isAdmin = user?.role === 'admin';
 
   return (
     <header className="navbar">
@@ -35,6 +36,13 @@ export default function Navbar() {
           ) : (
             /* Kondisi Sudah Login (Menampilkan Identitas & Akses Role) */
             <div className="navbar-user-box">
+              {/* Tombol Audit Log khusus Admin */}
+              {isAdmin && (
+                <Link to="/audit-logs" className="btn-nav-audit">
+                  Audit Log
+                </Link>
+              )}
+
               {/* Tombol Tambah Warung khusus Admin & Owner */}
               {canCreateStall && (
                 <Link to="/stalls/new" className="btn-nav-action">

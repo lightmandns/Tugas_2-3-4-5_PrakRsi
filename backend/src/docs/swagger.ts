@@ -89,17 +89,6 @@ const doc = {
         status: { type: 'string', example: 'resolved' },
       },
     },
-    AuditInput: {
-      type: 'object',
-      required: ['userId', 'action', 'targetTable', 'targetId'],
-      properties: {
-        userId: { type: 'integer', example: 1 },
-        action: { type: 'string', example: 'UPDATE' },
-        targetTable: { type: 'string', example: 'REVIEWS' },
-        targetId: { type: 'integer', example: 1 },
-        metadata: { type: 'string', example: '{"status":"approved"}' },
-      },
-    },
   },
 };
 

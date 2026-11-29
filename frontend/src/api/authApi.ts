@@ -55,7 +55,13 @@ export async function getMe(): Promise<ApiResponse<User>> {
   return apiFetch<User>('/auth/me');
 }
 
-// Logout - Hapus token dari localStorage
-export function logoutUser(): void {
-  removeToken();
+// POST /auth/logout - Logout user dan catat audit LOGOUT (best-effort)
+export async function logoutUser(): Promise<void> {
+  try {
+    await apiFetch('/auth/logout', { method: 'POST' });
+  } catch {
+    // Best-effort: tetap hapus token lokal walau request gagal
+  } finally {
+    removeToken();
+  }
 }

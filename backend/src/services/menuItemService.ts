@@ -16,8 +16,9 @@ export class MenuItemService {
     return assertResourceExists(await this.repository.findById(id));
   }
 
-  async createMenuItem(input: CreateMenuItemInput) {
+  async createMenuItem(input: CreateMenuItemInput, actorUserId: number) {
     if (
+      !isPositiveId(actorUserId) ||
       !isPositiveId(input?.stallId) ||
       !isNonEmptyString(input?.name) ||
       !Number.isInteger(input?.price) ||
@@ -26,11 +27,17 @@ export class MenuItemService {
     ) {
       throw new Error('INVALID_INPUT');
     }
-    return assertResourceExists(await this.repository.create(input));
+    return assertResourceExists(await this.repository.create(input, actorUserId));
   }
 
-  async updateMenuItem(id: number, input: Partial<CreateMenuItemInput>) {
-    if (!isPositiveId(id) || !input || typeof input !== 'object' || Object.keys(input).length === 0) {
+  async updateMenuItem(id: number, input: Partial<CreateMenuItemInput>, actorUserId: number) {
+    if (
+      !isPositiveId(actorUserId) ||
+      !isPositiveId(id) ||
+      !input ||
+      typeof input !== 'object' ||
+      Object.keys(input).length === 0
+    ) {
       throw new Error('INVALID_INPUT');
     }
     const allowedFields = ['stallId', 'name', 'price', 'isAvailable'];
@@ -49,11 +56,11 @@ export class MenuItemService {
     if (input.isAvailable !== undefined && typeof input.isAvailable !== 'boolean') {
       throw new Error('INVALID_INPUT');
     }
-    return assertResourceExists(await this.repository.update(id, input));
+    return assertResourceExists(await this.repository.update(id, input, actorUserId));
   }
 
-  async deleteMenuItem(id: number) {
-    if (!isPositiveId(id)) throw new Error('INVALID_INPUT');
-    return assertResourceExists(await this.repository.remove(id));
+  async deleteMenuItem(id: number, actorUserId: number) {
+    if (!isPositiveId(id) || !isPositiveId(actorUserId)) throw new Error('INVALID_INPUT');
+    return assertResourceExists(await this.repository.remove(id, actorUserId));
   }
 }
